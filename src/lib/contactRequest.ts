@@ -1,8 +1,7 @@
-// "Contact us for Demo": validation and email composition. The gallery is a static site with no backend, so sending
-// means composing a mailto: link that opens the visitor's own mail app, addressed to CONTACT_EMAIL, with the form
-// fields in the subject and body. (To send without a mail client, post the same ContactRequest to your own endpoint.)
+// "Contact us for Demo": validation, direct delivery via FormSubmit, and Gmail / mailto: composition.
 
 export const CONTACT_EMAIL = 'ahsanalnasar@gmail.com';
+export const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 export interface ContactRequest {
   name: string;
@@ -50,4 +49,43 @@ export function composeEmail(r: ContactRequest): { subject: string; body: string
 export function buildMailto(r: ContactRequest, to: string = CONTACT_EMAIL): string {
   const { subject, body } = composeEmail(r);
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/** Direct Gmail web compose URL pre-filled with recipient, subject, and body. */
+export function buildGmailUrl(r: ContactRequest, to: string = CONTACT_EMAIL): string {
+  const { subject, body } = composeEmail(r);
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/** Sends the contact request via FormSubmit AJAX endpoint and checks that `data.success` is actually true. */
+export async function submitContactRequest(
+  r: ContactRequest
+): Promise<{ delivered: boolean; needsActivation?: boolean; message?: string }> {
+  const { subject } = composeEmail(r);
+  try {
+    const res = await fetch(FORMSUBMIT_AJAX_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: subject,
+        _replyto: oneLine(r.email),
+        name: oneLine(r.name),
+        email: oneLine(r.email),
+        company: oneLine(r.company) || '-',
+        message: r.message.trim(),
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { success?: boolean | string; message?: string };
+    const ok = res.ok && (data.success === true || data.success === 'true');
+    if (ok) {
+      return { delivered: true, message: data.message };
+    }
+    const needsActivation = typeof data.message === 'string' && /activation|activate/i.test(data.message);
+    return { delivered: false, needsActivation, message: data.message };
+  } catch (err) {
+    return { delivered: false, message: err instanceof Error ? err.message : 'Network error' };
+  }
 }

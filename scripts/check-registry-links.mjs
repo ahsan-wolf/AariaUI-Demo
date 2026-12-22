@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const repo = path.resolve(root, "..", "..");
+const repo = fs.existsSync(path.join(root, "packages/license/src/index.ts")) ? root : path.resolve(root, "..", "..");
 const read = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 
 const registryFiles = ["src/data/controlsRegistry.ts", "src/data/controlsRegistryEditions.ts"].map((f) => read(path.join(root, f)));

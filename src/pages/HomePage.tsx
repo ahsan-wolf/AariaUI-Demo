@@ -112,18 +112,17 @@ await grid.dataBind();`,
         </div>
 
         <h1 className="hero-title">
-          Enterprise UI Controls for React, Angular & 
-          <span className="hero-title-highlight"> &nbsp; Web Forms Modernization</span>
+          Enterprise UI Framework for Modern Web &amp;{' '}
+          <span className="hero-title-highlight">WebForms Modernization</span>
         </h1>
 
         <p className="hero-subtitle">
-          Building a new React or Angular application? Planning to migrate an existing ASP.NET Web Forms system?
-          Aaira Enterprise Controls accelerates development with familiar, ready-to-use UI components like GridView, Repeater, Login, Menu, and Validators. Replace complex server-side controls effortlessly, with minimal learning curve, consistent properties and events, zero ViewState, and no page postbacks.
+          Aaira is an Enterprise Web UI Framework that bridges legacy ASP.NET Web Forms and modern front-end development. Use familiar controls like GridView, Repeater, Login, Menu, and validators directly in React, Angular, or plain JavaScript&mdash;retaining consistent properties, events, and data models with zero ViewState or page postbacks.
         </p>
 
         <img
           className="hero-image"
-          src="/aaira-demo.gif"
+          src={`${import.meta.env.BASE_URL}aaira-demo.gif`}
           alt="Web Forms controls, running in React and Angular: GridView, Repeater, SqlDataSource, Login and TreeView"
           width={720}
           height={405}

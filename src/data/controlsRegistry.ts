@@ -17,9 +17,7 @@ const baseControls: ControlDefinition[] = [
     features: [
       'Typed columns: autoIncrement, allowDBNull, defaultValue, maxLength, readOnly',
       'Row states and versions with acceptChanges() / rejectChanges()',
-      'find() by primary key, select() with filter expressions (parentheses, IN, IS [NOT] NULL, NOT, LIKE, AND / OR) or predicates',
-      'getChanges() / hasChanges() / merge(), compute("Sum(Salary)", filter) with Count, Sum, Avg, Min, Max, StDev, Var',
-      'table.defaultView and DataRowView (view.at(i)), row.getChildRows / getParentRow',
+      'find() by primary key, select() with filter and sort expressions or predicates',
       'DataView: rowFilter, sort, rowStateFilter, find / findRows, toTable()',
       'toObjects() / fromObjects() for JSON round trips',
     ],
@@ -38,10 +36,6 @@ const baseControls: ControlDefinition[] = [
       { name: 'find', signature: 'find(primaryKeyValues: unknown | unknown[]): DataRow | undefined', returnType: 'DataRow | undefined', description: 'Looks a row up by primary key' },
       { name: 'select', signature: 'select(filter?: string | ((row: DataRow) => boolean), sort?: string): DataRow[]', returnType: 'DataRow[]', description: 'Filters and sorts rows with an expression or predicate' },
       { name: 'toObjects', signature: 'toObjects(): Record<string, unknown>[]', returnType: 'Record<string, unknown>[]', description: 'Plain objects for JSON / binding' },
-      { name: 'getChanges', signature: 'getChanges(rowState?: DataRowState): DataTable | null', returnType: 'DataTable | null', description: 'Copy holding only the changed rows (null when none); send it to the server' },
-      { name: 'hasChanges', signature: 'hasChanges(rowState?: DataRowState): boolean', returnType: 'boolean', description: 'True when any row is Added, Modified or Deleted' },
-      { name: 'merge', signature: 'merge(source: DataTable, preserveChanges?: boolean, missingSchemaAction?: MissingSchemaAction): void', returnType: 'void', description: 'Folds a server result back in, matching rows by primary key' },
-      { name: 'compute', signature: 'compute(expression: string, filter?: string): number | null', returnType: 'number | null', description: 'Count / Sum / Avg / Min / Max / StDev / Var of a column over the (filtered) rows; no arithmetic and no Parent/Child aggregates' },
     ],
     codeSamples: {
       react: `import { useMemo, useState } from "react";
@@ -121,20 +115,10 @@ console.log(products.rows.get(0)!.rowState);    // "Modified"
 const view = new DataView(products);
 view.rowFilter = "price > 20";                  // or a predicate: (row) => row.item("price") > 20
 view.sort = "price DESC";
-console.log(view.toObjects());                  // [{ id: 2, name: "Drill", price: 89 }]
-
-// Filter expressions (same parser for select() and rowFilter): IN, LIKE (% or *), IS NULL, NOT, parentheses
-products.select("name LIKE 'D*' AND NOT (price IN (10, 20))");
-products.select("nope = 1");                    // throws FilterExpressionError (unknown column)
-
-// Aggregates and change tracking
-products.compute("Sum(price)");                 // 103.5 (Count, Sum, Avg, Min, Max, StDev, Var)
-products.compute("Avg(price)", "price > 20");   // 89
-if (products.hasChanges()) send(products.getChanges());  // only the Modified / Added / Deleted rows
-// products.merge(serverTable);                 // fold the server's answer back in, matched by primary key`,
+console.log(view.toObjects());                  // [{ id: 2, name: "Drill", price: 89 }]`,
     },
     migrationNotes:
-      'System.Data.DataTable and DataView map almost line for line: Columns.Add -> columns.add, Rows.Add -> rows.add, DataTable.Select -> select, DefaultView.RowFilter -> new DataView(table).rowFilter. Differences: no change events, uniqueness / primary key are not enforced, LIKE only knows the % and * wildcards, string comparisons are case-insensitive, an unknown column throws FilterExpressionError, and compute() supports Count / Sum / Avg / Min / Max / StDev / Var but no arithmetic expressions and no Parent / Child aggregates.',
+      'System.Data.DataTable and DataView map almost line for line: Columns.Add -> columns.add, Rows.Add -> rows.add, DataTable.Select -> select, DefaultView.RowFilter -> new DataView(table).rowFilter. Differences: no change events, uniqueness / primary key are not enforced, and filters support only field op literal joined by AND / OR (use a predicate for anything richer).',
   },
   {
     id: 'data-set',
@@ -1059,24 +1043,4 @@ login.setUserName(name); login.setPassword(pw); await login.login();`,
 ];
 
 /** Every control shown in the gallery: the original set plus the edition-aware additions (data sources, DualList, SqlWhereBuilder, auth, ...). */
-const visibleEnabledIds = new Set([
-  'data-grid', 'calendar', 'grid-view', 'repeater', 'data-list', 'menu', 'tree-view', 'validator-manager', 'modal-popup',
-  'tabs', 'breadcrumb', 'login', 'dual-list', 'sql-where-builder',
-]);
-
-/**
- * v2.0: every control and adapter has `visible` / `enabled` (ASP.NET Control.Visible / WebControl.Enabled).
- * Hidden renders nothing (dataBind still works); disabled is inert (aspNetDisabled / aria-disabled); invisible or
- * disabled validators do not validate. Added here once instead of repeating it in each entry.
- */
-function withVisibleEnabled(c: ControlDefinition): ControlDefinition {
-  if (!visibleEnabledIds.has(c.id)) return c;
-  const props = [...c.props];
-  if (!props.some((p) => p.name === 'visible'))
-    props.push({ name: 'visible', type: 'boolean', defaultValue: 'true', description: 'ASP.NET Visible: false renders nothing (the controller keeps its state; dataBind still works)' });
-  if (!props.some((p) => p.name === 'enabled'))
-    props.push({ name: 'enabled', type: 'boolean', defaultValue: 'true', description: 'ASP.NET Enabled: false renders the control inert (aspNetDisabled / aria-disabled) and ignores commands' });
-  return { ...c, props, features: [...c.features, 'visible / enabled on the controller and on the React and Angular adapters'] };
-}
-
-export const controlsRegistry: ControlDefinition[] = [...baseControls, ...editionControls].map(withVisibleEnabled);
+export const controlsRegistry: ControlDefinition[] = [...baseControls, ...editionControls];
