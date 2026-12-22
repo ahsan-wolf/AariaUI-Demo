@@ -95,4 +95,3 @@ export const TreeView = ({ nodes = [], controller, showLines, className = '', ar
     }
     return (_jsx(PlainTree, { nodes: nodes, className: className, ariaLabel: ariaLabel, showLines: Boolean(showLines), onNodeClick: onNodeClick, onNodeToggle: onNodeToggle }));
 };
-//# sourceMappingURL=TreeView.js.map

@@ -14,7 +14,7 @@ import {
   TabsController,
   ValidationSummaryController,
   ValidatorManager,
-  type BaseValidatorController,
+  type IVisibleEnabled,
 } from '@wf-controls/core';
 import {
   Breadcrumb,
@@ -45,6 +45,40 @@ const panel: React.CSSProperties = {
 };
 
 const note: React.CSSProperties = { fontSize: 12, color: 'var(--aa-text-muted)', marginTop: 8 };
+
+/** Two checkboxes bound to a controller's `visible` / `enabled` (ASP.NET Control.Visible / WebControl.Enabled). */
+function VisibleEnabledToggles({ name, controller }: { name: string; controller: IVisibleEnabled }) {
+  const [visible, setVisible] = useState(controller.visible);
+  const [enabled, setEnabled] = useState(controller.enabled);
+  return (
+    <p style={{ fontSize: 13, display: 'flex', gap: 16, margin: '0 0 12px' }}>
+      <label>
+        <input
+          type="checkbox"
+          aria-label={`${name} visible`}
+          checked={visible}
+          onChange={(e) => {
+            setVisible(e.target.checked);
+            controller.visible = e.target.checked;
+          }}
+        />{' '}
+        Visible
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          aria-label={`${name} enabled`}
+          checked={enabled}
+          onChange={(e) => {
+            setEnabled(e.target.checked);
+            controller.enabled = e.target.checked;
+          }}
+        />{' '}
+        Enabled
+      </label>
+    </p>
+  );
+}
 
 function ThemePicker({ value, onChange }: { value: ThemeName; onChange: (t: ThemeName) => void }) {
   return (
@@ -119,10 +153,11 @@ export function TabsDemo() {
   return (
     <div style={panel}>
       <ThemePicker value={theme} onChange={setTheme} />
+      <VisibleEnabledToggles name="tabs" controller={controller} />
       <WebFormsTabs controller={controller} tabs={tabs} className={`tb-${theme}`} />
       <p style={note}>
         Real <code>TabsController</code> + <code>&lt;WebFormsTabs /&gt;</code>. Keyboard: Left/Right, Home, End. The
-        disabled tab is skipped.
+        disabled tab is skipped. Untick <b>Visible</b> and the tabs render nothing; untick <b>Enabled</b> and the tab strip ignores clicks and keys (the controller's <code>visible</code> / <code>enabled</code>).
       </p>
       <EventLog lines={log} />
     </div>
@@ -292,11 +327,11 @@ export function ValidationDemo() {
   const [summary, setSummary] = useState<string[]>([]);
   const [saved, setSaved] = useState(false);
   const [log, addLog] = useLog();
-  const kit = useRef<{ validators: BaseValidatorController[]; summary: ValidationSummaryController } | null>(null);
+  const kit = useRef<{ validators: Array<{ dispose(): void; isValid: boolean; controlToValidate: string; errorMessage: string }>; summary: ValidationSummaryController } | null>(null);
 
   // Validators register in their constructors: create in an effect and dispose on unmount.
   useEffect(() => {
-    const validators: BaseValidatorController[] = [
+    const validators: Array<{ dispose(): void; isValid: boolean; controlToValidate: string; errorMessage: string }> = [
       new RequiredFieldValidatorController({ id: 'gReqName', controlToValidate: 'gName', errorMessage: 'Name is required.', validationGroup: GROUP }),
       new RegularExpressionValidatorController({
         id: 'gReEmail',

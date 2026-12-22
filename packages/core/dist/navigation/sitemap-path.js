@@ -83,4 +83,3 @@ export class SiteMapPathController {
         return this.items.map((it) => it.text).join(this.pathSeparator);
     }
 }
-//# sourceMappingURL=sitemap-path.js.map

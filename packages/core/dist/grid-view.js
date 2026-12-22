@@ -313,4 +313,3 @@ function compare(a, b) {
         sensitivity: "base"
     });
 }
-//# sourceMappingURL=grid-view.js.map

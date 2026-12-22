@@ -16,9 +16,12 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@wf-controls/data": ["./packages/data/dist/index.d.ts"],
-      "@wf-controls/core": ["./packages/core/dist/index.d.ts"],
-      "@wf-controls/react": ["./packages/react/dist/index.d.ts"]
+      "@wf-controls/core": ["packages/core/src/index.ts"],
+      "@wf-controls/data": ["packages/data/src/index.ts"],
+      "@wf-controls/react": ["packages/react/src/index.ts"],
+      "@wf-controls/license": ["node_modules/@wf-controls/license/dist/index.d.ts"],
+      "@wf-controls/pro-data": ["packages/core/src/index.ts"],
+      "@wf-controls/pro-data-react": ["packages/react/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

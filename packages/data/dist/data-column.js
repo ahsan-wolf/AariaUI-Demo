@@ -156,4 +156,3 @@ export class DataColumnCollection {
         }
     }
 }
-//# sourceMappingURL=data-column.js.map

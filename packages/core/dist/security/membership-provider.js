@@ -197,4 +197,3 @@ export class SecurityManager {
         SecurityManager.currentUserChanged.emit(SecurityManager.provider, user);
     }
 }
-//# sourceMappingURL=membership-provider.js.map

@@ -16,6 +16,8 @@ export interface TabsControllerOptions {
 export class TabsController {
   private _activeTabIndex = 0;
   private _tabs: TabItem[] = [];
+  visible = true;
+  enabled = true;
   readonly activeTabChanged = new EventDispatcher<this, { activeIndex: number }>();
 
   constructor(options: TabsControllerOptions = {}) {

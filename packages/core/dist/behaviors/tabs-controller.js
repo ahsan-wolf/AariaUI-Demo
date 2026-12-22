@@ -2,6 +2,8 @@ import { EventDispatcher } from "../events.js";
 export class TabsController {
     _activeTabIndex = 0;
     _tabs = [];
+    visible = true;
+    enabled = true;
     activeTabChanged = new EventDispatcher();
     constructor(options = {}) {
         this._activeTabIndex = options.activeTabIndex ?? 0;
@@ -26,4 +28,3 @@ export class TabsController {
         }
     }
 }
-//# sourceMappingURL=tabs-controller.js.map

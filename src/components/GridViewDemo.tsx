@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { VisibleEnabledScope } from './VisibleEnabledScope';
 import { mockEmployees, Employee } from '../data/mockData';
 import { IconDatabase, IconSliders, IconCheck } from './Icons';
 
@@ -33,10 +34,14 @@ export const GridViewDemo: React.FC<GridViewDemoProps> = ({ initialMode = 'templ
   const [sortField, setSortField] = useState<keyof Employee>('name');
   const [sortAsc, setSortAsc] = useState(true);
 
-  // Selection & Edit State
+  // Selection, Edit & Insert Row State
   const [selectedRowId, setSelectedRowId] = useState<number | null>(101);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editFormData, setEditFormData] = useState<Partial<Employee>>({});
+  const [insertName, setInsertName] = useState('');
+  const [insertRole, setInsertRole] = useState('Software Engineer');
+  const [insertDept, setInsertDept] = useState('Engineering');
+  const [insertSalary, setInsertSalary] = useState('110000');
 
   // Server Mode (DevExpress 300,000 records simulation)
   const totalServerRecords = 300000;
@@ -90,6 +95,17 @@ export const GridViewDemo: React.FC<GridViewDemoProps> = ({ initialMode = 'templ
   const pagedRows = dataMode === 'servermode'
     ? sortedData.slice(0, pageSize) // Server returns window of pageSize
     : sortedData.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+
+  // Row object model (GridViewRow): rowIndex is relative to the page, dataItemIndex counts across all pages.
+  const selectedRowIndex = pagedRows.findIndex((emp) => emp.id === selectedRowId);
+  const selectedKeyText =
+    selectedRowId === null
+      ? 'No row selected'
+      : selectedRowIndex < 0
+      ? `Selected key: ${selectedRowId} (row is not on this page)`
+      : `Selected key: ${selectedRowId} (row ${selectedRowIndex} of this page, item ${
+          currentPage * pageSize + selectedRowIndex
+        })`;
 
   // DevExpress Server Mode simulated query
   const simulateServerRequest = (commandName: string) => {
@@ -184,6 +200,29 @@ export const GridViewDemo: React.FC<GridViewDemoProps> = ({ initialMode = 'templ
     }
   };
 
+  const handleInsertRow = () => {
+    const trimmed = insertName.trim();
+    if (!trimmed) {
+      addLog('RowInserting', 'Cancelled (e.cancel = true): Employee name is required.');
+      return;
+    }
+    const nextId = data.reduce((m, e) => Math.max(m, e.id), 100) + 1;
+    const newEmp: Employee = {
+      id: nextId,
+      name: trimmed,
+      role: insertRole,
+      department: insertDept,
+      salary: Number(insertSalary) || 95000,
+      status: 'Active',
+      joinDate: new Date().toISOString().slice(0, 10),
+    };
+    addLog('RowInserting', `GridViewRowState.Insert -> inserting #${nextId} (${newEmp.name})`);
+    setData((prev) => [...prev, newEmp]);
+    setSelectedRowId(nextId);
+    setInsertName('');
+    addLog('RowInserted', `Inserted key ${nextId} (${newEmp.name}, ${newEmp.department})`);
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
       {/* DevExpress-Inspired Mode Switcher Bar */}
@@ -270,6 +309,7 @@ export const GridViewDemo: React.FC<GridViewDemoProps> = ({ initialMode = 'templ
         </div>
       )}
 
+      <VisibleEnabledScope name="GridView">
       {/* SqlDataSource Live SQL Query Display */}
       {dataMode === 'sqlds' && (
         <div className="sql-query-preview">
@@ -479,6 +519,66 @@ export const GridViewDemo: React.FC<GridViewDemoProps> = ({ initialMode = 'templ
               );
             })}
           </tbody>
+          {dataMode !== 'servermode' && (
+            <tfoot>
+              <tr className="footer insert" data-testid="gallery-grid-insert-row">
+                <td style={{ fontFamily: 'var(--aa-font-mono)', fontSize: '11px', color: 'var(--aa-text-muted)' }}>
+                  NEW
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    className="dx-inline-input"
+                    placeholder="New employee name..."
+                    value={insertName}
+                    onChange={(e) => setInsertName(e.target.value)}
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    className="dx-inline-input"
+                    value={insertRole}
+                    onChange={(e) => setInsertRole(e.target.value)}
+                  />
+                </td>
+                <td>
+                  <select
+                    className="dx-inline-select"
+                    value={insertDept}
+                    onChange={(e) => setInsertDept(e.target.value)}
+                  >
+                    <option value="Engineering">Engineering</option>
+                    <option value="Product">Product</option>
+                    <option value="Design">Design</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Operations">Operations</option>
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    className="dx-inline-input"
+                    style={{ width: '90px' }}
+                    value={insertSalary}
+                    onChange={(e) => setInsertSalary(e.target.value)}
+                  />
+                </td>
+                <td>
+                  <span className="badge-chip new">Insert</span>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    className="dx-action-btn"
+                    onClick={handleInsertRow}
+                  >
+                    + Insert Row
+                  </button>
+                </td>
+              </tr>
+            </tfoot>
+          )}
         </table>
 
         {/* Pager */}
@@ -529,6 +629,18 @@ export const GridViewDemo: React.FC<GridViewDemoProps> = ({ initialMode = 'templ
           </div>
         </div>
       </div>
+
+      <p className="selected-key" data-testid="selected-key" style={{ margin: 0, fontFamily: 'var(--aa-font-mono)', fontSize: '12px' }}>
+        {selectedKeyText}
+      </p>
+      <p className="row-model-hint" style={{ margin: 0, fontSize: '12px', color: 'var(--aa-text-secondary)' }}>
+        Row object model: <code>grid.rows</code>, <code>getRow(i)</code>, <code>dataKeys</code>, <code>selectedRow</code>,{' '}
+        <code>selectedDataKey</code>, <code>selectedValue</code>, <code>emptyDataRow</code>, <code>newRow</code> (<code>GridViewRowState.Insert</code>),{' '}
+        <code>insertRow()</code> (<code>rowInserting</code> / <code>rowInserted</code>, React <code>insertTemplate</code>, Angular <code>#insertTemplate</code>), and <code>e.row</code> (<code>GridViewRow</code>) with{' '}
+        <code>dataKeyNames</code>.
+      </p>
+
+      </VisibleEnabledScope>
 
       {/* DevExpress-Style Real-time Event Monitor */}
       <div className="dx-event-logger">

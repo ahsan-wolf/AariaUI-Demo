@@ -22,4 +22,3 @@ export class RequiredFieldValidatorController extends BaseValidatorController {
         return str !== init && str.length > 0;
     }
 }
-//# sourceMappingURL=required-field-validator.js.map

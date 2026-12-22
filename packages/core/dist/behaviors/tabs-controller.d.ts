@@ -13,6 +13,8 @@ export interface TabsControllerOptions {
 export declare class TabsController {
     private _activeTabIndex;
     private _tabs;
+    visible: boolean;
+    enabled: boolean;
     readonly activeTabChanged: EventDispatcher<this, {
         activeIndex: number;
     }>;

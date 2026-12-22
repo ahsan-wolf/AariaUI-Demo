@@ -83,4 +83,3 @@ export function convert(val, type) {
             return str;
     }
 }
-//# sourceMappingURL=compare-validator.js.map

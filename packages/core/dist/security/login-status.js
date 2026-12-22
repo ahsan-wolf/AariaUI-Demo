@@ -74,4 +74,3 @@ export class LoginStatusController {
         this.stateChanged.emit(this, this.getState());
     }
 }
-//# sourceMappingURL=login-status.js.map

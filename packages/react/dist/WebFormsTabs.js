@@ -80,4 +80,3 @@ export const WebFormsTabs = ({ controller, tabs = [], activeTabIndex: controlled
                         return (_jsx("div", { id: panelIdOf(tab, idx), "aria-labelledby": tabIdOf(tab, idx), className: "tab-pane active ajax__tab_body", role: "tabpanel", children: tab.content }, tab.id || idx));
                     }), children] })] }));
 };
-//# sourceMappingURL=WebFormsTabs.js.map

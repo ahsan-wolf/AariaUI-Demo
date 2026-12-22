@@ -121,4 +121,3 @@ export const NavigationMenu = ({ items = [], controller, orientation = 'horizont
     const listClass = isHorizontal ? 'static navbar-nav me-auto' : 'static nav flex-column';
     return (_jsx("div", { role: "navigation", "aria-label": ariaLabel, className: rootClass, onMouseEnter: cancelClose, onMouseLeave: scheduleClose, children: _jsx("ul", { role: "menubar", "aria-orientation": isHorizontal ? 'horizontal' : 'vertical', className: listClass, children: topItems.map((item, idx) => renderItem(item, idx, [], true)) }) }));
 };
-//# sourceMappingURL=NavigationMenu.js.map

@@ -79,4 +79,3 @@ export class SiteMapDataSource extends DataSourceControl {
         throw new Error("SiteMapDataSource does not support delete operations.");
     }
 }
-//# sourceMappingURL=sitemap-data-source.js.map

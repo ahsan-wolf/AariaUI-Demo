@@ -287,4 +287,3 @@ export class SqlDataSource extends DataSourceControl {
         throw new Error("No fetch implementation or SqlCommandHandler provided for SqlDataSource.");
     }
 }
-//# sourceMappingURL=sql-data-source.js.map

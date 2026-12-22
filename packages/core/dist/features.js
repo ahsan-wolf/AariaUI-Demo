@@ -9,4 +9,3 @@ export function isFeatureRegistered(id) {
 export function listFeatures() {
     return [...registry.values()];
 }
-//# sourceMappingURL=features.js.map

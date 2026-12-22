@@ -46,4 +46,3 @@ export class LoginNameController {
         this.stateChanged.emit(this, this.getState());
     }
 }
-//# sourceMappingURL=login-name.js.map

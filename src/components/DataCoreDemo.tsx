@@ -1,13 +1,6 @@
 import React, { useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import {
-  DataColumn,
-  DataRelation,
-  DataSet,
-  DataTable,
-  DataView,
-  GridViewController,
-  type DataRow,
-} from '@wf-controls/core';
+import { DataColumn, DataRelation, DataSet, DataTable, DataView, type DataRow } from '@wf-controls/core';
+import { GridViewController } from '@wf-controls/pro-data';
 import { CodeSnippetViewer } from './CodeSnippetViewer';
 
 /**
@@ -73,6 +66,14 @@ const TableDemo: React.FC = () => {
   let viewError = '';
   try { viewRows = view.toObjects(); } catch (e) { viewError = msg(e); }
 
+  // DataTable.compute(expression, filter): aggregates Count/Sum/Avg/Min/Max/StDev/Var over the rows matching the filter.
+  let computeLine = '';
+  try {
+    const f = filter.trim() || undefined;
+    const num = (v: unknown) => (typeof v === 'number' ? Math.round(v * 100) / 100 : String(v));
+    computeLine = `Count(id) = ${String(table.compute('Count(id)', f))}   Sum(price) = ${num(table.compute('Sum(price)', f))}   Avg(price) = ${num(table.compute('Avg(price)', f))}`;
+  } catch (e) { computeLine = msg(e); }
+
   const allRows = table.rows.toArray(true); // true: include rows marked Deleted
 
   const snippet = [
@@ -114,7 +115,7 @@ const TableDemo: React.FC = () => {
           <h4>DataView <small>{viewError ? 'error' : `${viewRows.length} row(s)`}</small></h4>
           <div className="aa-dc-body">
             <div className="aa-dc-toolbar">
-              <input className="wide" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="rowFilter, e.g. price > 10 AND category = 'Tools'" aria-label="Row filter expression" />
+              <input className="wide" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="rowFilter, e.g. category IN ('Tools','Safety') AND NOT price < 10" aria-label="Row filter expression" />
               <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort expression">
                 <option value="">no sort</option>
                 <option value="price DESC">price DESC</option>
@@ -133,7 +134,13 @@ const TableDemo: React.FC = () => {
                 </tbody>
               </table>
             )}
-            <p className="aa-dc-hint">Filter grammar: <code>field op literal</code> joined by <code>AND</code> / <code>OR</code>. For anything richer assign a predicate function.</p>
+            <p className="aa-dc-hint" data-testid="compute-result"><b>compute()</b> on the same filter: <code>{computeLine}</code></p>
+            <p className="aa-dc-hint">
+              Filter expressions are parsed like ADO.NET: comparisons (<code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code>), parentheses, <code>AND</code> / <code>OR</code> / <code>NOT</code>,
+              <code> IN (...)</code>, <code>IS [NOT] NULL</code> and <code>LIKE</code> (only <code>%</code> and <code>*</code> wildcards). Strings compare case-insensitively; an unknown
+              column or a syntax error throws <code>FilterExpressionError</code> (shown above). Try <code>(category IN ('Tools','Safety')) AND NOT price &lt; 10</code> or <code>name LIKE '*s'</code>.
+              For anything else assign a predicate function.
+            </p>
           </div>
         </section>
       </div>

@@ -67,4 +67,3 @@ export class LoginViewController {
         this.viewChanged.emit(this, view);
     }
 }
-//# sourceMappingURL=login-view.js.map

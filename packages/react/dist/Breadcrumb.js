@@ -51,4 +51,3 @@ export const Breadcrumb = ({ items = DEFAULT_ITEMS, controller, separator, class
     });
     return (_jsx("nav", { "aria-label": ariaLabel, className: "wf-breadcrumb", children: _jsx("span", { className: className || undefined, children: elements }) }));
 };
-//# sourceMappingURL=Breadcrumb.js.map

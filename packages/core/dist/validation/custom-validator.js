@@ -40,4 +40,3 @@ export class CustomValidatorController extends BaseValidatorController {
         return args.isValid;
     }
 }
-//# sourceMappingURL=custom-validator.js.map

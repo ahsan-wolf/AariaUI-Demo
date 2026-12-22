@@ -27,4 +27,3 @@ export class AccordionController {
         await this.setSelectedIndex(target);
     }
 }
-//# sourceMappingURL=accordion-controller.js.map

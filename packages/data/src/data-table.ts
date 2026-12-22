@@ -41,6 +41,58 @@ export class DataTable {
     this.rows.clear();
   }
 
+  compute(expression: string, filter?: string): unknown {
+    const match = expression.trim().match(/^([A-Za-z]+)\s*\(\s*([^)]+)\s*\)$/);
+    if (!match) throw new Error(`Unsupported aggregate expression: ${expression}`);
+
+    const fn = match[1]!.toLowerCase();
+    const columnName = match[2]!.trim();
+    let rows = this.rows.toArray(false);
+
+    if (filter?.trim()) {
+      const filterMatch = filter.trim().match(/^(.+?)\s*(=|==|>|>=|<|<=|<>|!=)\s*(.+)$/);
+      if (filterMatch) {
+        const field = filterMatch[1]!.trim();
+        const operator = filterMatch[2]!;
+        const rawExpected = filterMatch[3]!.trim().replace(/^(['"])(.*)\1$/, "$2");
+        const expectedNumber = Number(rawExpected);
+        rows = rows.filter((row) => {
+          const actual = row.item(field);
+          const expected: unknown = rawExpected !== "" && Number.isFinite(expectedNumber) ? expectedNumber : rawExpected;
+          switch (operator) {
+            case "=":
+            case "==": return actual === expected || String(actual) === String(expected);
+            case ">": return Number(actual) > Number(expected);
+            case ">=": return Number(actual) >= Number(expected);
+            case "<": return Number(actual) < Number(expected);
+            case "<=": return Number(actual) <= Number(expected);
+            case "<>":
+            case "!=": return actual !== expected;
+            default: return false;
+          }
+        });
+      }
+    }
+
+    if (fn === "count") return columnName === "*" ? rows.length : rows.filter((row) => row.item(columnName) != null).length;
+
+    const values = rows
+      .map((row) => row.item(columnName))
+      .filter((value): value is number => typeof value === "number");
+
+    if (fn === "sum") return values.reduce((sum, value) => sum + value, 0);
+    if (fn === "avg") return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
+    if (fn === "min") return values.length ? Math.min(...values) : null;
+    if (fn === "max") return values.length ? Math.max(...values) : null;
+    if (fn === "stdev" || fn === "var") {
+      if (!values.length) return 0;
+      const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+      const variance = values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length;
+      return fn === "stdev" ? Math.sqrt(variance) : variance;
+    }
+    throw new Error(`Unsupported aggregate function: ${fn}`);
+  }
+
   clone(): DataTable {
     const cloneTable = new DataTable(this.tableName);
     for (const col of this.columns) {

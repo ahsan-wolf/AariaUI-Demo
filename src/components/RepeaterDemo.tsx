@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { VisibleEnabledScope } from './VisibleEnabledScope';
 import { mockOrders, Order } from '../data/mockData';
 
 interface EditableOrder extends Order {
@@ -12,7 +13,8 @@ export const RepeaterDemo: React.FC = () => {
   );
   const [statusFilter, setStatusFilter] = useState<string>('All');
 
-  // 2- EditItemTemplate State
+  // 2- EditItemTemplate & Current Item State
+  const [currentOrderId, setCurrentOrderId] = useState<string | null>(mockOrders[0]?.orderId ?? null);
   const [editingOrderId, setEditingOrderId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<Partial<EditableOrder>>({});
 
@@ -211,6 +213,7 @@ export const RepeaterDemo: React.FC = () => {
         </div>
       </div>
 
+      <VisibleEnabledScope name="Repeater">
       {/* REPEATER CONTAINER WITH ALL CLASSIC TEMPLATES */}
       <div
         style={{
@@ -343,14 +346,20 @@ export const RepeaterDemo: React.FC = () => {
             return (
               <React.Fragment key={ord.orderId}>
                 <div
+                  onClick={() => setCurrentOrderId(ord.orderId)}
                   style={{
                     padding: '16px 20px',
-                    background: isAlternating ? 'var(--aa-bg-subtle)' : 'var(--aa-bg-surface)',
+                    background: currentOrderId === ord.orderId
+                      ? 'rgba(59, 130, 246, 0.08)'
+                      : isAlternating
+                      ? 'var(--aa-bg-subtle)'
+                      : 'var(--aa-bg-surface)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     flexWrap: 'wrap',
                     gap: '14px',
+                    cursor: 'pointer',
                     transition: 'background 0.15s ease',
                   }}
                 >
@@ -511,6 +520,25 @@ export const RepeaterDemo: React.FC = () => {
           </button>
         </div>
       </div>
+
+      <p data-testid="repeater-item-model" style={{ margin: '8px 0 0', fontFamily: 'var(--aa-font-mono)', fontSize: '12px' }}>
+        {currentOrderId === null
+          ? 'Current item: none'
+          : (() => {
+              const idx = pagedOrders.findIndex((o) => o.orderId === currentOrderId);
+              const alt = idx % 2 === 1 ? ' alt' : '';
+              const ed = editingOrderId === currentOrderId ? ' edit' : '';
+              return idx < 0
+                ? `currentItem key: ${currentOrderId} (on another page)`
+                : `currentItem key: ${currentOrderId} (itemIndex ${idx}, cssClass: "wf-item${alt} active${ed}")`;
+            })()}
+      </p>
+      <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--aa-text-secondary)' }}>
+        Item object model (v2.0-r4): <code>repeater.repeaterItems</code>, <code>getItem(i)</code>, <code>currentItem</code>,{' '}
+        <code>editItem</code>, <code>dataKeys</code>, <code>item.cssClass</code>, and <code>e.item</code> on item events.
+      </p>
+
+      </VisibleEnabledScope>
 
       {/* EVENT LOGGER */}
       <div className="dx-event-logger">

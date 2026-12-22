@@ -230,4 +230,3 @@ export class ParameterCollection {
         return this._params.values()[Symbol.iterator]();
     }
 }
-//# sourceMappingURL=parameter.js.map

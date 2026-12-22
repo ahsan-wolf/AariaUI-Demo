@@ -17,4 +17,3 @@ export class DataSourceControl {
         return params.evaluate(this.parameterContext);
     }
 }
-//# sourceMappingURL=data-source.js.map

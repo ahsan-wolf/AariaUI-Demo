@@ -6,4 +6,3 @@ export * from "./login-name.js";
 export * from "./change-password.js";
 export * from "./password-recovery.js";
 export * from "./create-user-wizard.js";
-//# sourceMappingURL=index.js.map

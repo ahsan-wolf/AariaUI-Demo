@@ -332,4 +332,3 @@ function compareValues(a, b) {
         sensitivity: "base"
     });
 }
-//# sourceMappingURL=data-grid.js.map

@@ -39,4 +39,3 @@ export class ModalBehavior {
         await this.hide();
     }
 }
-//# sourceMappingURL=modal-behavior.js.map

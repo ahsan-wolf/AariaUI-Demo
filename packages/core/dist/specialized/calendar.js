@@ -238,4 +238,3 @@ export class CalendarController {
         this.stateChanged.emit(this, this.getState());
     }
 }
-//# sourceMappingURL=calendar.js.map

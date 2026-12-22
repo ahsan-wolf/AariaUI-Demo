@@ -1,5 +1,4 @@
 {
-  "homepage": "https://ahsan-wolf.github.io/AariaUI-Demo",
   "name": "aaira-gallery",
   "private": true,
   "version": "1.0.0",
@@ -8,13 +7,15 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "gen:docs": "node scripts/build-api-docs.mjs",
     "check:links": "node scripts/check-registry-links.mjs",
     "e2e": "node e2e/run.mjs"
   },
   "dependencies": {
+    "@wf-controls/core": "file:packages/core",
+    "@wf-controls/license": "1.0.0",
+    "@wf-controls/react": "file:packages/react",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

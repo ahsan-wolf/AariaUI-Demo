@@ -117,4 +117,3 @@ export function WebFormsGridView({ controller, className, style, template, editC
                                         ? _jsx("a", { href: "#", role: "button", onClick: (e) => goPage(e, o.pageIndex + 1), children: "Next" })
                                         : _jsx("span", { className: "aspNetDisabled", children: "Next" }), _jsxs("span", { style: visuallyHidden, children: ["Page ", pageCount === 0 ? 0 : o.pageIndex + 1, " of ", pageCount] })] }) }))] }))] }) }));
 }
-//# sourceMappingURL=WebFormsGridView.js.map

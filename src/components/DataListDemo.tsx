@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { VisibleEnabledScope } from './VisibleEnabledScope';
 import { IconSliders, IconCheck } from './Icons';
 
 interface ProductItem {
@@ -264,6 +265,7 @@ export const DataListDemo: React.FC = () => {
         </div>
       </div>
 
+      <VisibleEnabledScope name="DataList">
       {/* DataList Grid Matrix Canvas */}
       <div
         style={{
@@ -519,6 +521,24 @@ export const DataListDemo: React.FC = () => {
           </button>
         </div>
       </div>
+
+      <p data-testid="datalist-item-model" style={{ margin: '8px 0 0', fontFamily: 'var(--aa-font-mono)', fontSize: '12px' }}>
+        {selectedProductId === null
+          ? 'Selected item: none'
+          : (() => {
+              const idx = pagedItems.findIndex((p) => p.id === selectedProductId);
+              const cls = editingId === selectedProductId ? 'datalist-edititem edit' : 'datalist-selecteditem selected';
+              return idx < 0
+                ? `selectedValue: ${selectedProductId} (on another page)`
+                : `selectedValue: ${selectedProductId} (itemIndex ${idx}, cssClass: "${cls}")`;
+            })()}
+      </p>
+      <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--aa-text-secondary)' }}>
+        Item object model (v2.0-r4): <code>list.getItem(i)</code>, <code>selectedItem</code>, <code>selectedValue</code>,{' '}
+        <code>editItem</code>, <code>dataKeys</code>, <code>item.cssClass</code>, and <code>e.item</code> across all item events.
+      </p>
+
+      </VisibleEnabledScope>
 
       {/* LIVE EVENT LOGGER */}
       <div className="dx-event-logger">

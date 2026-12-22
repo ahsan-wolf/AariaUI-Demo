@@ -71,4 +71,3 @@ export const WebFormsLoginView = ({ controller, className }) => {
     }, [controller]);
     return _jsx("div", { className: `wf-login-view ${className ?? ''}`.trim(), children: view.template });
 };
-//# sourceMappingURL=WebFormsLogin.js.map

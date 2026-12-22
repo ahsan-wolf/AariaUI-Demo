@@ -274,4 +274,3 @@ export class DataRowCollection {
         return this.toArray()[Symbol.iterator]();
     }
 }
-//# sourceMappingURL=data-row.js.map

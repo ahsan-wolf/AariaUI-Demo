@@ -247,6 +247,10 @@ export const apiAreas: ApiArea[] = [
       "title": "Events"
      },
      {
+      "id": "datarowview-new-in-v2-0",
+      "title": "DataRowView (new in v2.0)"
+     },
+     {
       "id": "example-filtering-and-sorting",
       "title": "Example: filtering and sorting"
      }
@@ -356,7 +360,7 @@ export const apiAreas: ApiArea[] = [
     "id": "expression-syntax-exactly-as-parsed",
     "title": "Expression Syntax (exactly as parsed)",
     "kind": "topic",
-    "summary": "Both DataTable.select / DataView.rowFilter (filter) and select / DataView.sort (sort) use the small hand-written parsers below. Column names are case-insensitive. Evaluating an unknown column throws E",
+    "summary": "DataTable.select , DataView.rowFilter and DataTable.compute (filter) use the recursive-descent parser in filter-expression.ts (rewritten in v2.0); the sort expression ( select / DataView.sort ) still ",
     "source": "v1.0.0/api/data-library.md",
     "tabs": [
      {
@@ -383,6 +387,43 @@ export const apiAreas: ApiArea[] = [
      {
       "id": "details",
       "title": "Details"
+     }
+    ]
+   },
+   {
+    "id": "data-bound-support-in-wf-controls-core-new-in-v2-0",
+    "title": "Data-bound support in @wf-controls/core (new in v2.0)",
+    "kind": "class",
+    "summary": "These helpers live in packages/core/src/data-bound/ and are exported from @wf-controls/core . They need no DOM. GridViewController , RepeaterController and DataListController ( @wf-controls/pro-data )",
+    "source": "v1.0.0/api/data-library.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "resolvedatasource",
+      "title": "resolveDataSource"
+     },
+     {
+      "id": "datakey",
+      "title": "DataKey"
+     },
+     {
+      "id": "controlregistry",
+      "title": "ControlRegistry"
+     },
+     {
+      "id": "routeitemcommand",
+      "title": "routeItemCommand"
+     },
+     {
+      "id": "shared-interfaces",
+      "title": "Shared interfaces"
+     },
+     {
+      "id": "visibleenabledstate",
+      "title": "VisibleEnabledState"
      }
     ]
    }
@@ -630,7 +671,7 @@ export const apiAreas: ApiArea[] = [
     "id": "next-steps",
     "title": "Next steps",
     "kind": "topic",
-    "summary": "",
+    "summary": "Revision 2.0-r3 (2026-12-07): noted row on rowCreated/rowDataBound and the rows/dataKeys read model after dataBind. See REVISIONS .",
     "source": "v1.0.0/data-binding.md",
     "tabs": [
      {
@@ -726,7 +767,7 @@ export const apiAreas: ApiArea[] = [
     "id": "gridviewcontroller",
     "title": "GridViewController",
     "kind": "class",
-    "summary": "Table-style controller with paging, sorting, row selection and in-place row editing. ASP.NET equivalent: <asp:GridView> .",
+    "summary": "Edition: Pro. Package @wf-controls/pro-data (adapters: @wf-controls/pro-data-react , @wf-controls/pro-data-angular ). Without a license key it runs in evaluation mode : the first 10 rows, editing and ",
     "source": "v1.0.0/api/data-controls.md",
     "tabs": [
      {
@@ -744,6 +785,10 @@ export const apiAreas: ApiArea[] = [
      {
       "id": "properties",
       "title": "Properties"
+     },
+     {
+      "id": "5-3a-row-object-model-grid-view-row-ts",
+      "title": "5.3a Row object model (grid-view-row.ts)"
      },
      {
       "id": "methods",
@@ -775,7 +820,7 @@ export const apiAreas: ApiArea[] = [
     "id": "datagridcontroller",
     "title": "DataGridController",
     "kind": "class",
-    "summary": "Legacy-style grid. Compared to GridView it auto-generates columns , exposes state as plain mutable fields instead of an options bag, supports button/hyperlink columns, and uses *Command event names. A",
+    "summary": "Edition: Free (MIT). Package @wf-controls/core .",
     "source": "v1.0.0/api/data-controls.md",
     "tabs": [
      {
@@ -820,7 +865,7 @@ export const apiAreas: ApiArea[] = [
     "id": "repeatercontroller",
     "title": "RepeaterController",
     "kind": "class",
-    "summary": "Lightweight, templated list with no built-in UI: it raises per-item events with an itemType ( Header , Item , AlternatingItem , Separator , Footer ) that adapters use to choose a template. It also sup",
+    "summary": "Edition: Pro. Package @wf-controls/pro-data (adapters: @wf-controls/pro-data-react , @wf-controls/pro-data-angular ). Without a license key it runs in evaluation mode : the first 10 rows, editing and ",
     "source": "v1.0.0/api/data-controls.md",
     "tabs": [
      {
@@ -853,7 +898,7 @@ export const apiAreas: ApiArea[] = [
     "id": "datalistcontroller",
     "title": "DataListController",
     "kind": "class",
-    "summary": "Multi-column templated list with selection, edit mode, and layout computation. ASP.NET equivalent: <asp:DataList> .",
+    "summary": "Edition: Pro. Package @wf-controls/pro-data (adapters: @wf-controls/pro-data-react , @wf-controls/pro-data-angular ). Without a license key it runs in evaluation mode : the first 10 rows, editing and ",
     "source": "v1.0.0/api/data-controls.md",
     "tabs": [
      {
@@ -928,6 +973,19 @@ export const apiAreas: ApiArea[] = [
       "title": "Overview"
      }
     ]
+   },
+   {
+    "id": "visible-and-enabled-2-x",
+    "title": "Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "GridViewController , DataListController , RepeaterController (package @wf-controls/pro-data ) and DataGridController (core) implement IVisibleEnabled . The state-change reason strings are \"visible\" an",
+    "source": "v1.0.0/api/data-controls.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
    }
   ]
  },
@@ -995,7 +1053,7 @@ export const apiAreas: ApiArea[] = [
     "id": "parameters",
     "title": "Parameters",
     "kind": "topic",
-    "summary": "Source: parameter.ts .",
+    "summary": "Edition: Free (MIT). Package @wf-controls/core .",
     "source": "v1.0.0/api/data-sources.md",
     "tabs": [
      {
@@ -1048,7 +1106,7 @@ export const apiAreas: ApiArea[] = [
     "id": "sqldatasource",
     "title": "SqlDataSource",
     "kind": "class",
-    "summary": "Source: sql-data-source.ts . Extends DataSourceControl .",
+    "summary": "Edition: Free (MIT). Package @wf-controls/core .",
     "source": "v1.0.0/api/data-sources.md",
     "tabs": [
      {
@@ -1089,7 +1147,7 @@ export const apiAreas: ApiArea[] = [
     "id": "objectdatasource",
     "title": "ObjectDataSource",
     "kind": "class",
-    "summary": "Source: object-data-source.ts . Extends DataSourceControl .",
+    "summary": "Edition: Pro. Package @wf-controls/pro-data . Without a license key select returns only the first 10 rows and insert / update / delete are blocked (they return 0). See docs/EDITIONS.md .",
     "source": "v1.0.0/api/data-sources.md",
     "tabs": [
      {
@@ -1122,7 +1180,7 @@ export const apiAreas: ApiArea[] = [
     "id": "accessdatasource",
     "title": "AccessDataSource",
     "kind": "class",
-    "summary": "Source: access-data-source.ts . Extends DataSourceControl .",
+    "summary": "Edition: Pro. Package @wf-controls/pro-data . Without a license key select returns only the first 10 rows and insert / update / delete are blocked (they return 0). See docs/EDITIONS.md .",
     "source": "v1.0.0/api/data-sources.md",
     "tabs": [
      {
@@ -1155,7 +1213,7 @@ export const apiAreas: ApiArea[] = [
     "id": "xmldatasource",
     "title": "XmlDataSource",
     "kind": "class",
-    "summary": "Source: xml-data-source.ts . Extends DataSourceControl . Read-only.",
+    "summary": "Edition: Pro. Package @wf-controls/pro-data . Without a license key select returns only the first 10 rows. See docs/EDITIONS.md .",
     "source": "v1.0.0/api/data-sources.md",
     "tabs": [
      {
@@ -1188,7 +1246,7 @@ export const apiAreas: ApiArea[] = [
     "id": "sitemapdatasource",
     "title": "SiteMapDataSource",
     "kind": "class",
-    "summary": "Source: sitemap-data-source.ts . Extends DataSourceControl . Read-only.",
+    "summary": "Edition: Free (MIT). Package @wf-controls/core . (the free Menu, TreeView and SiteMapPath depend on it).",
     "source": "v1.0.0/api/data-sources.md",
     "tabs": [
      {
@@ -1590,6 +1648,19 @@ export const apiAreas: ApiArea[] = [
       "title": "Overview"
      }
     ]
+   },
+   {
+    "id": "visible-and-enabled-2-x",
+    "title": "Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "",
+    "source": "v1.0.0/api/validation.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
    }
   ]
  },
@@ -1735,6 +1806,19 @@ export const apiAreas: ApiArea[] = [
     "title": "Gotchas Checklist",
     "kind": "topic",
     "summary": "",
+    "source": "v1.0.0/api/navigation.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "visible-and-enabled-2-x",
+    "title": "Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "MenuController , TreeViewController and SiteMapPathController implement IVisibleEnabled .",
     "source": "v1.0.0/api/navigation.md",
     "tabs": [
      {
@@ -2079,6 +2163,32 @@ export const apiAreas: ApiArea[] = [
       "title": "Overview"
      }
     ]
+   },
+   {
+    "id": "authentication-and-authorization-free-in-core-forms-url-authorization-in-enterprise-security",
+    "title": "Authentication and authorization (free in core, Forms/URL authorization in enterprise-security)",
+    "kind": "class",
+    "summary": "Headless. Free pieces (principals, roles, PasswordPolicy , authorizeControl , CurrentPrincipal ) live in packages/core/src/security/ ; Enterprise pieces ( FormsAuthentication , UrlAuthorization , Wind",
+    "source": "v1.0.0/api/security.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "visible-and-enabled-2-x",
+    "title": "Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "LoginController , LoginStatusController , LoginNameController , LoginViewController , ChangePasswordController , PasswordRecoveryController and CreateUserWizardController take visible and enabled opti",
+    "source": "v1.0.0/api/security.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
    }
   ]
  },
@@ -2245,6 +2355,19 @@ export const apiAreas: ApiArea[] = [
     "title": "Known inconsistencies in these controls",
     "kind": "topic",
     "summary": "",
+    "source": "v1.0.0/api/specialized-controls.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "visible-and-enabled-2-x",
+    "title": "Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "CalendarController , XmlController and AdRotatorController take visible and enabled options (default true ) and expose read/write properties (change event: stateChanged ).",
     "source": "v1.0.0/api/specialized-controls.md",
     "tabs": [
      {
@@ -2555,6 +2678,19 @@ export const apiAreas: ApiArea[] = [
       "title": "Overview"
      }
     ]
+   },
+   {
+    "id": "visible-and-enabled-2-x",
+    "title": "Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "ModalBehavior , TabsController and AccordionController take visible and enabled options (default true ), expose read/write properties and raise stateChanged with { reason: \"visible\" | \"enabled\" } .",
+    "source": "v1.0.0/api/behaviors.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
    }
   ]
  },
@@ -2619,7 +2755,7 @@ export const apiAreas: ApiArea[] = [
     "id": "react-webformsgridview",
     "title": "React · WebFormsGridView<T>",
     "kind": "class",
-    "summary": "Renders a <table> for a GridViewController<T> with ASP.NET-style markup that the @wf-controls/styles kit ( table.gv-<theme> ) styles directly: header with sortable column links ( aria-sort ), body row",
+    "summary": "Row object model. The component takes its row classes ( edit > selected > alternating > row class) from controller.getRow(i).cssClass . The same controller exposes rows , dataKeys , selectedRow / sele",
     "source": "v1.0.0/api/react-adapters.md",
     "tabs": [
      {
@@ -2846,6 +2982,19 @@ export const apiAreas: ApiArea[] = [
     ]
    },
    {
+    "id": "react-visible-and-enabled-2-x",
+    "title": "React · Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "Apart from the items-only NavigationMenu and Breadcrumb (see below), the React components have no visible / enabled prop. They read controller.visible / controller.enabled (for the modal, behavior.vis",
+    "source": "v1.0.0/api/react-adapters.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
     "id": "angular-installation-and-peer-dependencies",
     "title": "Angular · Installation and peer dependencies",
     "kind": "topic",
@@ -2875,7 +3024,7 @@ export const apiAreas: ApiArea[] = [
     "id": "angular-wf-grid-view-webformsgridviewcomponent",
     "title": "Angular · wf-grid-view (WebFormsGridViewComponent<T>)",
     "kind": "class",
-    "summary": "",
+    "summary": "Row object model. The component takes its row classes ( edit > selected > alternating > row class) from controller.getRow(i).cssClass . The same controller exposes rows , dataKeys , selectedRow / sele",
     "source": "v1.0.0/api/angular-adapters.md",
     "tabs": [
      {
@@ -3082,6 +3231,19 @@ export const apiAreas: ApiArea[] = [
      {
       "id": "option-to-class-table",
       "title": "Option-to-class table"
+     }
+    ]
+   },
+   {
+    "id": "angular-visible-and-enabled-2-x",
+    "title": "Angular · Visible and Enabled (2.x)",
+    "kind": "topic",
+    "summary": "Apart from the items-only wf-menu and wf-breadcrumb ( @Input() visible / enabled , default true , ignored when [controller] is given), the Angular components have no visible / enabled input. They read",
+    "source": "v1.0.0/api/angular-adapters.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
      }
     ]
    }
@@ -3340,6 +3502,19 @@ export const apiAreas: ApiArea[] = [
     ]
    },
    {
+    "id": "a03-the-data-bound-interface-layer-v2-0",
+    "title": "The data-bound interface layer (v2.0)",
+    "kind": "topic",
+    "summary": "core/src/data-bound/interfaces.ts defines one set of small capability interfaces for data-bound controls, as an alternative to a shared base class (Chapter 4: composition is preferred to inheritance).",
+    "source": "design-architecture/chapters/03-design-components.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
     "id": "a04-where-inheritance-is-used",
     "title": "Where inheritance is used",
     "kind": "topic",
@@ -3524,7 +3699,7 @@ export const apiAreas: ApiArea[] = [
     "id": "a05-facade-the-ado-net-layer",
     "title": "Facade (the ADO.NET layer)",
     "kind": "topic",
-    "summary": "Idea: a simple front for a complex subsystem. Files: data/src/*.ts . DataSet groups DataTable s and DataRelation s; DataView offers a filtered, sorted look without copying.",
+    "summary": "Idea: a simple front for a complex subsystem. Files: data/src/*.ts . DataSet groups DataTable s and DataRelation s; DataView offers a filtered, sorted look without copying. Since v2.0 the front also h",
     "source": "design-architecture/chapters/05-design-patterns.md",
     "tabs": [
      {
@@ -3615,7 +3790,7 @@ export const apiAreas: ApiArea[] = [
     "id": "a06-example-extracting-the-duplicated-type-guard",
     "title": "Example: extracting the duplicated type guard",
     "kind": "topic",
-    "summary": "Today:",
+    "summary": "Today (the shared copy exists in data-bound/resolve-data-source.ts , but the four controller files still carry their own):",
     "source": "design-architecture/chapters/06-shared-code.md",
     "tabs": [
      {
@@ -3793,7 +3968,7 @@ export const apiAreas: ApiArea[] = [
     "id": "a08-adding-an-event-step-by-step",
     "title": "Adding an event, step by step",
     "kind": "topic",
-    "summary": "",
+    "summary": "Revision 2.0-r3 (2026-12-07): GridView*EventArgs extend the Grid*EventArgs with row . See REVISIONS .",
     "source": "design-architecture/chapters/08-events-methods-parameters.md",
     "tabs": [
      {
@@ -4197,6 +4372,32 @@ export const apiAreas: ApiArea[] = [
     ]
    },
    {
+    "id": "a12-change-the-filter-language-or-add-an-aggregate",
+    "title": "Change the filter language or add an aggregate",
+    "kind": "topic",
+    "summary": "",
+    "source": "design-architecture/chapters/12-workflows.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "a12-add-a-capability-interface-or-a-shared-helper-for-data-bound-controls",
+    "title": "Add a capability interface or a shared helper for data-bound controls",
+    "kind": "topic",
+    "summary": "",
+    "source": "design-architecture/chapters/12-workflows.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
     "id": "a12-change-paging-sorting-or-selection-behaviour",
     "title": "Change paging, sorting or selection behaviour",
     "kind": "topic",
@@ -4369,7 +4570,7 @@ export const apiAreas: ApiArea[] = [
     "id": "aa-event-reference-gridviewcontroller",
     "title": "Event reference (GridViewController)",
     "kind": "topic",
-    "summary": "Other controllers: data sources raise selecting / selected , inserting / inserted , updating / updated , deleting / deleted ; validators raise validating / validated ; ModalBehavior raises shown , hid",
+    "summary": "The GridView row events use GridViewRowEventArgs<T> , GridViewCommandEventArgs<T> , GridViewCancelableRowEventArgs<T> and GridViewUpdateEventArgs<T> : the matching Grid*EventArgs<T> plus row: GridView",
     "source": "design-architecture/chapters/A-glossary-and-checklists.md",
     "tabs": [
      {
@@ -4395,7 +4596,7 @@ export const apiAreas: ApiArea[] = [
     "id": "ab-packages-data-src-in-memory-ado-net",
     "title": "packages/data/src (in-memory ADO.NET)",
     "kind": "class",
-    "summary": "Tests: packages/data/test/data.test.mjs .",
+    "summary": "Tests: packages/data/test/{data,filter-expression,row-access,change-tracking}.test.mjs .",
     "source": "design-architecture/chapters/B-file-map.md",
     "tabs": [
      {
@@ -4408,7 +4609,20 @@ export const apiAreas: ApiArea[] = [
     "id": "ab-packages-core-src",
     "title": "packages/core/src",
     "kind": "class",
-    "summary": "Tests: packages/core/test/{core,datasource,validation,navigation,security,specialized,behaviors,datalist-datagrid,naming}.test.mjs .",
+    "summary": "Tests: packages/core/test/{datasource,validation,navigation,security,principal-roles,specialized,behaviors,datalist-datagrid,naming,data-bound,visible-enabled}.test.mjs .",
+    "source": "design-architecture/chapters/B-file-map.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "ab-paid-packages",
+    "title": "Paid packages",
+    "kind": "topic",
+    "summary": "Tests: packages/pro-data/test , packages/enterprise-security/test , packages/enterprise-extras/test , packages/pro-extras/test , packages/license/test .",
     "source": "design-architecture/chapters/B-file-map.md",
     "tabs": [
      {
@@ -4473,7 +4687,7 @@ export const apiAreas: ApiArea[] = [
     "id": "ab-i-need-to-find-quick-table",
     "title": "\"I need to find...\" quick table",
     "kind": "topic",
-    "summary": "",
+    "summary": "Revision 2.0-r3 (2026-12-07): added grid-view-row.ts and the row-snapshot lookup. See REVISIONS .",
     "source": "design-architecture/chapters/B-file-map.md",
     "tabs": [
      {
@@ -4509,8 +4723,8 @@ export const apiAreas: ApiArea[] = [
     ]
    },
    {
-    "id": "ac-gridview-reference-packages-core-src-grid-view-ts",
-    "title": "GridView reference (packages/core/src/grid-view.ts)",
+    "id": "ac-gridview-reference-packages-pro-data-src-grid-view-ts",
+    "title": "GridView reference (packages/pro-data/src/grid-view.ts)",
     "kind": "class",
     "summary": "Class GridViewController<T> . Options are declared in GridViewOptions<T> and defaulted in the constructor.",
     "source": "design-architecture/chapters/C-code-map.md",
@@ -4544,6 +4758,14 @@ export const apiAreas: ApiArea[] = [
      {
       "id": "overview",
       "title": "Overview"
+     },
+     {
+      "id": "5a-data-bound-layer-packages-core-src-data-bound-new-in-v2-0",
+      "title": "5a. Data-bound layer (packages/core/src/data-bound/, new in v2.0)"
+     },
+     {
+      "id": "5b-ado-net-layer-packages-data-src",
+      "title": "5b. ADO.NET layer (packages/data/src/)"
      }
     ]
    },
@@ -4590,7 +4812,7 @@ export const apiAreas: ApiArea[] = [
     "id": "ac-checklist-for-any-change",
     "title": "Checklist for any change",
     "kind": "topic",
-    "summary": "",
+    "summary": "Revision 2.0-r3 (2026-12-07): GridView code map: row object model getters, grid-view-row.ts, makeRow and event args. See REVISIONS .",
     "source": "design-architecture/chapters/C-code-map.md",
     "tabs": [
      {
@@ -4606,6 +4828,426 @@ export const apiAreas: ApiArea[] = [
   "title": "Guides & Notes",
   "icon": "book",
   "entries": [
+   {
+    "id": "editions-what-is-in-each-edition",
+    "title": "Editions · What is in each edition",
+    "kind": "topic",
+    "summary": "Not yet tiered (still Free): the four non-modern themes, validation.async , SSO/OIDC UI, theme builder, migration engine. Those ids exist in FEATURES as planned features.",
+    "source": "EDITIONS.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "feature-ids-features-in-packages-license-src-index-ts",
+      "title": "Feature ids (FEATURES in packages/license/src/index.ts)"
+     }
+    ]
+   },
+   {
+    "id": "editions-the-1-x-line-stays-mit",
+    "title": "Editions · The 1.x line stays MIT",
+    "kind": "topic",
+    "summary": "@wf-controls/core , react , angular , data , styles 1.0.0 were published under MIT with every control in core . They stay available on npm and are preserved in this repository as the tag v1.0.0-mit an",
+    "source": "EDITIONS.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "editions-the-license-model",
+    "title": "Editions · The license model",
+    "kind": "topic",
+    "summary": "Layers, strongest first:",
+    "source": "EDITIONS.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "what-this-does-and-does-not-protect",
+      "title": "What this does and does not protect"
+     }
+    ]
+   },
+   {
+    "id": "editions-activating-a-license-key",
+    "title": "Editions · Activating a license key",
+    "kind": "topic",
+    "summary": "To ship the public key inside the package: npm run license:embed-key -- public-key.jwk.json , then rebuild @wf-controls/license (the script refuses a JWK that contains private material). Until a key i",
+    "source": "EDITIONS.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "editions-rules-for-contributors",
+    "title": "Editions · Rules for contributors",
+    "kind": "topic",
+    "summary": "",
+    "source": "EDITIONS.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "authguide-preface",
+    "title": "Auth guide · Preface",
+    "kind": "topic",
+    "summary": "ASP.NET Web Forms applications get sign-in, roles and page protection from a handful of well-known pieces: Membership , Roles , Forms Authentication , Windows Authentication , HttpContext.User and the",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "what-you-will-be-able-to-do",
+      "title": "What you will be able to do"
+     },
+     {
+      "id": "the-honest-limits",
+      "title": "The honest limits"
+     },
+     {
+      "id": "editions",
+      "title": "Editions"
+     },
+     {
+      "id": "where-things-live",
+      "title": "Where things live"
+     }
+    ]
+   },
+   {
+    "id": "authguide-concepts-and-the-asp-net-mapping",
+    "title": "Auth guide · Concepts and the ASP.NET mapping",
+    "kind": "topic",
+    "summary": "",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "how-the-pieces-fit",
+      "title": "How the pieces fit"
+     },
+     {
+      "id": "the-mapping",
+      "title": "The mapping"
+     },
+     {
+      "id": "rule-evaluation-by-example",
+      "title": "Rule evaluation, by example"
+     }
+    ]
+   },
+   {
+    "id": "authguide-the-core-api",
+    "title": "Auth guide · The core API",
+    "kind": "topic",
+    "summary": "Principals, roles, password policy, CurrentPrincipal and the Login controls are exported from the free @wf-controls/core . FormsAuthentication , UrlAuthorization , WindowsLikeIdentity , RestMembership",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "principals-and-identities",
+      "title": "Principals and identities"
+     },
+     {
+      "id": "currentprincipal-httpcontext-user",
+      "title": "CurrentPrincipal (HttpContext.User)"
+     },
+     {
+      "id": "membership-and-the-login-controls",
+      "title": "Membership and the Login controls"
+     },
+     {
+      "id": "roles",
+      "title": "Roles"
+     },
+     {
+      "id": "formsauthentication-enterprise",
+      "title": "FormsAuthentication (Enterprise)"
+     },
+     {
+      "id": "urlauthorization-enterprise-and-authorizecontrol-free",
+      "title": "UrlAuthorization (Enterprise) and authorizeControl (free)"
+     },
+     {
+      "id": "password-policy",
+      "title": "Password policy"
+     }
+    ]
+   },
+   {
+    "id": "authguide-using-it-from-react",
+    "title": "Auth guide · Using it from React",
+    "kind": "topic",
+    "summary": "@wf-controls/enterprise-security-react (Enterprise) adds three small pieces on top of @wf-controls/core and @wf-controls/enterprise-security . They read CurrentPrincipal and UrlAuthorization ; they ho",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "setup-once-at-startup",
+      "title": "Setup (once, at startup)"
+     },
+     {
+      "id": "show-who-is-signed-in",
+      "title": "Show who is signed in"
+     },
+     {
+      "id": "hide-a-block-from-people-who-lack-a-role",
+      "title": "Hide a block from people who lack a role"
+     },
+     {
+      "id": "guard-a-route",
+      "title": "Guard a route"
+     },
+     {
+      "id": "the-login-controls",
+      "title": "The Login controls"
+     },
+     {
+      "id": "the-sample",
+      "title": "The sample"
+     }
+    ]
+   },
+   {
+    "id": "authguide-using-it-from-angular",
+    "title": "Auth guide · Using it from Angular",
+    "kind": "topic",
+    "summary": "@wf-controls/enterprise-security-angular (Enterprise) adds a service, a structural directive and a guard helper. The package has no dependency on @angular/router , so the guard helper is a plain funct",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "setup-once-before-bootstrapping-or-in-an-appinitializer",
+      "title": "Setup (once, before bootstrapping or in an APPINITIALIZER)"
+     },
+     {
+      "id": "template",
+      "title": "Template"
+     },
+     {
+      "id": "a-route-guard",
+      "title": "A route guard"
+     },
+     {
+      "id": "the-sample",
+      "title": "The sample"
+     }
+    ]
+   },
+   {
+    "id": "authguide-using-it-from-plain-html-javascript",
+    "title": "Auth guide · Using it from plain HTML / JavaScript",
+    "kind": "topic",
+    "summary": "There is no jQuery plugin: import @wf-controls/core and @wf-controls/enterprise-security (an import map or one bundled script) and write a few lines of DOM code. samples/auth-js is a complete example ",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "the-pattern",
+      "title": "The pattern"
+     },
+     {
+      "id": "guarding-a-page",
+      "title": "Guarding a page"
+     },
+     {
+      "id": "the-sample",
+      "title": "The sample"
+     }
+    ]
+   },
+   {
+    "id": "authguide-servers-windows-authentication-and-tokens",
+    "title": "Auth guide · Servers, Windows authentication and tokens",
+    "kind": "topic",
+    "summary": "The browser side of this library shows the right UI. The server decides what is allowed . This chapter covers the three common ways to connect them.",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "a-rest-membership-provider",
+      "title": "A REST membership provider"
+     },
+     {
+      "id": "windows-integrated-authentication",
+      "title": "Windows / Integrated authentication"
+     },
+     {
+      "id": "jwt-and-openid-connect",
+      "title": "JWT and OpenID Connect"
+     },
+     {
+      "id": "what-the-server-must-still-do",
+      "title": "What the server must still do"
+     }
+    ]
+   },
+   {
+    "id": "authguide-samples-and-browser-testing",
+    "title": "Auth guide · Samples and browser testing",
+    "kind": "topic",
+    "summary": "",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "one-demo-three-uis",
+      "title": "One demo, three UIs"
+     },
+     {
+      "id": "the-browser-test",
+      "title": "The browser test"
+     },
+     {
+      "id": "unit-tests",
+      "title": "Unit tests"
+     },
+     {
+      "id": "testing-your-own-app",
+      "title": "Testing your own app"
+     }
+    ]
+   },
+   {
+    "id": "authguide-quick-reference",
+    "title": "Auth guide · Quick reference",
+    "kind": "topic",
+    "summary": "",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "exports-free-wf-controls-core-and-enterprise-wf-controls-enterprise-security",
+      "title": "Exports (free @wf-controls/core, and Enterprise @wf-controls/enterprise-security)"
+     },
+     {
+      "id": "react-wf-controls-react-and-angular-wf-controls-angular",
+      "title": "React (@wf-controls/react) and Angular (@wf-controls/angular)"
+     },
+     {
+      "id": "rule-subjects",
+      "title": "Rule subjects"
+     },
+     {
+      "id": "common-mistakes",
+      "title": "Common mistakes"
+     }
+    ]
+   },
+   {
+    "id": "authguide-secure-server-side-authentication-new",
+    "title": "Auth guide · Secure server-side authentication (new)",
+    "kind": "topic",
+    "summary": "For real security run the engine on a server: hashed membership ( StoreMembershipProvider , free), signed Forms tickets, JWT/refresh tokens, OIDC and the ready-made router ( createAuthRouter , Enterpr",
+    "source": "v1.0.0/authentication-authorization.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "licensing-overview-of-modes",
+    "title": "Licensing · Overview of Modes",
+    "kind": "topic",
+    "summary": "",
+    "source": "v1.0.0/licensing-and-trial-protection.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "licensing-hardened-trial-limitations-beyond-visual-watermarks",
+    "title": "Licensing · Hardened Trial Limitations (Beyond Visual Watermarks)",
+    "kind": "topic",
+    "summary": "Visual watermarks alone can be tampered with in browser DevTools. To safeguard commercial assets, the framework implements functional restrictions during Trial Mode:",
+    "source": "v1.0.0/licensing-and-trial-protection.md",
+    "tabs": [
+     {
+      "id": "details",
+      "title": "Details"
+     }
+    ]
+   },
+   {
+    "id": "licensing-anti-tamper-self-healing-protection",
+    "title": "Licensing · Anti-Tamper Self-Healing Protection",
+    "kind": "topic",
+    "summary": "In @wf-controls/pro-extras (plain DOM, React, and Angular adapters), components implement automated tamper detection via the browser's MutationObserver :",
+    "source": "v1.0.0/licensing-and-trial-protection.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     },
+     {
+      "id": "how-it-works",
+      "title": "How It Works:"
+     }
+    ]
+   },
+   {
+    "id": "licensing-api-reference",
+    "title": "Licensing · API Reference",
+    "kind": "topic",
+    "summary": "",
+    "source": "v1.0.0/licensing-and-trial-protection.md",
+    "tabs": [
+     {
+      "id": "enabletrial-options-trialoptions-licensestate",
+      "title": "enableTrial(options?: TrialOptions): LicenseState"
+     },
+     {
+      "id": "license-activate-token-string-promise",
+      "title": "License.activate(token: string): Promise<LicenseState>"
+     }
+    ]
+   },
+   {
+    "id": "licensing-automated-verification",
+    "title": "Licensing · Automated Verification",
+    "kind": "topic",
+    "summary": "All trial limitation and anti-tamper behaviors are covered by automated unit and E2E test suites:",
+    "source": "v1.0.0/licensing-and-trial-protection.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
    {
     "id": "guide-what-you-get",
     "title": "What you get",
@@ -4752,6 +5394,19 @@ export const apiAreas: ApiArea[] = [
     ]
    },
    {
+    "id": "guide-9a-visible-and-enabled-all-controls",
+    "title": "9a. Visible and Enabled (all controls)",
+    "kind": "topic",
+    "summary": "Every control has the ASP.NET Visible and Enabled properties (since 2.0). Both are options (default true ) and read/write properties on the controller, and a real change raises the controller's change",
+    "source": "v1.0.0/USER-GUIDE.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
     "id": "guide-testing",
     "title": "Testing",
     "kind": "topic",
@@ -4794,7 +5449,7 @@ export const apiAreas: ApiArea[] = [
     "id": "guide-where-to-go-next",
     "title": "Where to go next",
     "kind": "topic",
-    "summary": "",
+    "summary": "Revision 2.0-r3 (2026-12-07): added the GridView row object model paragraph in section 3.1. See REVISIONS .",
     "source": "v1.0.0/USER-GUIDE.md",
     "tabs": [
      {
@@ -4846,7 +5501,7 @@ export const apiAreas: ApiArea[] = [
     "id": "ngguide-install-and-import",
     "title": "Angular guide · Install and import",
     "kind": "topic",
-    "summary": "The package is built with ng-packagr as partial-Ivy output (a single FESM bundle), so it works with AOT and strictTemplates . It requires @angular/core and @angular/common >= 21.2.0 and rxjs >= 7; Ang",
+    "summary": "wf-grid-view takes its row classes (edit, selected, alternating, row) from controller.getRow(i).cssClass , so what the template renders matches the controller's row object model ( rows , selectedRow ,",
     "source": "v1.0.0/angular-guide.md",
     "tabs": [
      {
@@ -4886,6 +5541,19 @@ export const apiAreas: ApiArea[] = [
     "title": "Angular guide · Forms, guards and routing",
     "kind": "topic",
     "summary": "",
+    "source": "v1.0.0/angular-guide.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "ngguide-4a-visible-and-enabled",
+    "title": "Angular guide · 4a. Visible and Enabled",
+    "kind": "topic",
+    "summary": "Apart from the items-only wf-menu and wf-breadcrumb (optional [visible] / [enabled] inputs, default true , ignored when a [controller] is given), the Angular components have no visible / enabled input",
     "source": "v1.0.0/angular-guide.md",
     "tabs": [
      {
@@ -4943,6 +5611,10 @@ export const apiAreas: ApiArea[] = [
      {
       "id": "overview",
       "title": "Overview"
+     },
+     {
+      "id": "visible-and-enabled",
+      "title": "Visible and Enabled"
      }
     ]
    },
@@ -4990,6 +5662,19 @@ export const apiAreas: ApiArea[] = [
     "title": "JavaScript guide · Where to go next",
     "kind": "topic",
     "summary": "",
+    "source": "v1.0.0/javascript-html-guide.md",
+    "tabs": [
+     {
+      "id": "overview",
+      "title": "Overview"
+     }
+    ]
+   },
+   {
+    "id": "jsguide-server-sign-in-from-plain-js-html",
+    "title": "JavaScript guide · Server sign-in from plain JS/HTML",
+    "kind": "topic",
+    "summary": "No jQuery or plugin is needed: import AuthClient from @wf-controls/enterprise-auth (import map or bundle) and call await client.login(user, password) ; read client.user , subscribe with client.onChang",
     "source": "v1.0.0/javascript-html-guide.md",
     "tabs": [
      {
@@ -5184,7 +5869,7 @@ export const apiAreas: ApiArea[] = [
     "id": "issues-how-to-read-this-page",
     "title": "Known issues · How to read this page",
     "kind": "topic",
-    "summary": "",
+    "summary": "Revision 2.0-r4 (2026-12-12): marked GridView EmptyDataRow/insertRow, DataList/Repeater item models, pageSize clamping, TabsController, Calendar dayRender, BaseValidator/CustomValidator, and DataSet X",
     "source": "v1.0.0/KNOWN-ISSUES.md",
     "tabs": [
      {

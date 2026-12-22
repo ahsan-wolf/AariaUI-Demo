@@ -10,4 +10,3 @@ export class EventDispatcher {
     }
     clear() { this.handlers.clear(); }
 }
-//# sourceMappingURL=events.js.map

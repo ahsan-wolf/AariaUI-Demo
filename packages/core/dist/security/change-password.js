@@ -159,4 +159,3 @@ export class ChangePasswordController {
         this.stateChanged.emit(this, this.getState());
     }
 }
-//# sourceMappingURL=change-password.js.map

@@ -237,4 +237,3 @@ export class XmlController {
         this.stateChanged.emit(this, this.getState());
     }
 }
-//# sourceMappingURL=xml.js.map

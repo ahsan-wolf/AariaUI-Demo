@@ -67,4 +67,3 @@ export class MenuItem {
         return item;
     }
 }
-//# sourceMappingURL=menu-item.js.map

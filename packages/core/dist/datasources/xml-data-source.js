@@ -127,4 +127,3 @@ export class XmlDataSource extends DataSourceControl {
         return results;
     }
 }
-//# sourceMappingURL=xml-data-source.js.map

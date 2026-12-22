@@ -11,3 +11,7 @@ export * from "./security/index.js";
 export * from "./specialized/index.js";
 export * from "./behaviors/index.js";
 export * from "./features.js";
+export interface IVisibleEnabled {
+    visible: boolean;
+    enabled: boolean;
+}

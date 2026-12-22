@@ -11,6 +11,7 @@ export declare class DataTable {
     acceptChanges(): void;
     rejectChanges(): void;
     clear(): void;
+    compute(expression: string, filter?: string): unknown;
     clone(): DataTable;
     copy(): DataTable;
     find(primaryKeyValues: unknown | unknown[]): DataRow | undefined;

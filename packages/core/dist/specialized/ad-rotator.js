@@ -144,4 +144,3 @@ export class AdRotatorController {
         this.stateChanged.emit(this, this.getState());
     }
 }
-//# sourceMappingURL=ad-rotator.js.map
